@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "584359434628",
+    "project_id": "kn-kell-napoleao",
+    "storage_bucket": "kn-kell-napoleao.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:584359434628:android:7067001d06376d7574e5d1",
+        "android_client_info": {
+          "package_name": "com.example.studio_micro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpD9cDlxwwXQm8d2xczvzkwxce1BkoFlY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
