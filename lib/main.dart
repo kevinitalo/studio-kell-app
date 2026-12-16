@@ -1025,6 +1025,68 @@ class ProceduresPage extends StatelessWidget {
       'A henna pode causar reações alérgicas. Informe qualquer histórico de alergia e interrompa o uso se houver coceira, ardência, inchaço ou vermelhidão. Reações importantes precisam de avaliação de saúde.',
     ),
     ProcedureInfo(
+      titulo: 'Brow Lamination',
+      resumo: 'Alinhamento e realce dos fios das sobrancelhas, com duas opções de acabamento.',
+      imagem: 'assets/brow_lamination.jpeg',
+      icone: Icons.auto_awesome,
+      sobre: 'Brow Lamination é um procedimento estético que trabalha o alinhamento e a direção dos fios das sobrancelhas, criando uma aparência mais organizada e volumosa. O resultado e a indicação dependem da avaliação dos fios e da pele.',
+      indicado: 'Pode ser uma opção para quem deseja alinhar os fios e obter uma aparência mais preenchida. A profissional deve avaliar a região e a condição dos fios antes da realização.',
+      cuidadosAntes: [
+        'Informe se possui alergias ou sensibilidade a cosméticos e produtos utilizados na região.',
+        'Avise a profissional sobre irritações, feridas ou alterações na pele das sobrancelhas.',
+        'Informe se realizou recentemente outro procedimento na região.',
+      ],
+      cuidadosDepois: [
+        'Siga as orientações específicas da profissional sobre higienização e cuidados com os fios.',
+        'Evite esfregar ou manipular excessivamente as sobrancelhas logo após o procedimento.',
+        'Suspenda o uso de produtos que causem irritação e procure orientação se houver reação.',
+      ],
+      cicatrizacao: 'Não é um procedimento de implantação de pigmento. Pode ocorrer sensibilidade passageira, e a aparência dos fios muda gradualmente conforme os cuidados e o crescimento natural.',
+      alertas: 'Os produtos utilizados podem causar irritação ou reação alérgica. Informe seu histórico de alergias e procure orientação de saúde se houver inchaço importante, ardência intensa ou sintomas persistentes.',
+      variacoes: [
+        ProcedureInfo(
+          titulo: 'Brow + Henna',
+          resumo: 'Brow Lamination com realce temporário da cor por meio da henna.',
+          imagem: '',
+          icone: Icons.brush_outlined,
+          sobre: 'Esta opção combina o alinhamento dos fios do Brow Lamination com a aplicação de henna para acrescentar cor e criar uma aparência visualmente mais preenchida. O desenho e a tonalidade são definidos conforme a avaliação e a preferência da cliente.',
+          indicado: 'Pode ser indicada para quem deseja alinhar os fios e acrescentar um efeito de preenchimento e definição temporária com henna.',
+          cuidadosAntes: [
+            'Informe se já teve alergia ou reação a henna, tinturas ou cosméticos.',
+            'Avise a profissional sobre sensibilidades, irritações ou lesões na região.',
+            'Informe se realizou recentemente outro procedimento nas sobrancelhas.',
+          ],
+          cuidadosDepois: [
+            'Evite esfregar ou lavar excessivamente a região logo após a aplicação, conforme orientação profissional.',
+            'Evite produtos oleosos ou esfoliantes diretamente nas sobrancelhas enquanto desejar preservar o efeito da henna.',
+            'Não reaplique produtos se houver coceira, vermelhidão ou irritação.',
+          ],
+          cicatrizacao: 'A henna proporciona coloração temporária aos pelos e pode deixar uma marca superficial na pele. A intensidade diminui gradualmente com a renovação natural da pele e a higienização.',
+          alertas: 'A henna e os demais cosméticos podem causar reações alérgicas. Informe qualquer histórico de alergia e procure orientação se houver coceira, ardência, inchaço ou vermelhidão persistente.',
+        ),
+        ProcedureInfo(
+          titulo: 'Brow + Coloração',
+          resumo: 'Brow Lamination com coloração dos fios para realçar a tonalidade.',
+          imagem: '',
+          icone: Icons.color_lens_outlined,
+          sobre: 'Esta opção combina o alinhamento dos fios do Brow Lamination com a aplicação de coloração específica para sobrancelhas. A cor é escolhida para harmonizar com os fios e o resultado desejado.',
+          indicado: 'Pode ser uma opção para quem deseja alinhar os fios e realçar ou uniformizar visualmente sua tonalidade. A escolha do produto e da cor depende da avaliação profissional.',
+          cuidadosAntes: [
+            'Informe se já teve alergia ou reação a tinturas, colorações ou cosméticos.',
+            'Avise a profissional sobre sensibilidades, irritações ou lesões na região.',
+            'Siga as orientações sobre teste de sensibilidade e preparo indicadas para o produto utilizado.',
+          ],
+          cuidadosDepois: [
+            'Evite esfregar ou lavar excessivamente a região logo após o procedimento, conforme orientação profissional.',
+            'Utilize somente produtos de cuidado indicados para a região.',
+            'Não reaplique a coloração se houver coceira, ardência, vermelhidão ou irritação.',
+          ],
+          cicatrizacao: 'A coloração realça temporariamente os fios e sua intensidade diminui gradualmente. A duração varia conforme o produto, os fios e os cuidados realizados.',
+          alertas: 'Produtos de coloração podem provocar reações alérgicas. Utilize apenas produtos apropriados para sobrancelhas, seguindo as instruções do fabricante e da profissional. Reações importantes ou persistentes precisam de avaliação de saúde.',
+        ),
+      ],
+    ),
+    ProcedureInfo(
       titulo: 'Micropigmentação Nanoblading',
       resumo: 'Técnica de desenho de fios para efeito delicado nas sobrancelhas.',
       imagem: 'assets/micro_micro.png',
@@ -1133,17 +1195,86 @@ class ProceduresPage extends StatelessWidget {
                 ),
               ),
             ),
-          Card(
-            color: Colors.white,
-            elevation: 0,
-            margin: const EdgeInsets.only(bottom: 14),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-              side: const BorderSide(color: Color(0xFFEDE5E1)),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: () => onOpenDetail(procedimento),
+          if (procedimento.variacoes.isEmpty)
+            Card(
+              color: Colors.white,
+              elevation: 0,
+              margin: const EdgeInsets.only(bottom: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: const BorderSide(color: Color(0xFFEDE5E1)),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => onOpenDetail(procedimento),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 185,
+                      width: double.infinity,
+                      child: ClipRect(
+                        child: Transform.scale(
+                          scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.35 : 1.0,
+                          alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
+                              ? const Alignment(0, 0.5)
+                              : Alignment.topCenter,                          child: Image.asset(
+                            procedimento.imagem,
+                            fit: BoxFit.cover,
+                            alignment:
+                            (procedimento.imagem == 'assets/micro_micro.png' ||
+                                procedimento.imagem == 'assets/micro_sobrancelhas.png')
+                                ? const Alignment(0, -0.45)
+                                : Alignment.center,
+                            errorBuilder: (_, _, _) => Container(
+                              color: const Color(0xFFF2E3DA),
+                              child: Icon(procedimento.icone, size: 58, color: bordo),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(15, 13, 15, 15),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  procedimento.titulo,
+                                  style: const TextStyle(
+                                    color: bordo,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Text(procedimento.resumo,
+                                    style: const TextStyle(height: 1.35)),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          const Icon(Icons.chevron_right, color: bordo),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            Card(
+              color: Colors.white,
+              elevation: 0,
+              margin: const EdgeInsets.only(bottom: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: const BorderSide(color: Color(0xFFEDE5E1)),
+              ),
+              clipBehavior: Clip.antiAlias,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1153,11 +1284,6 @@ class ProceduresPage extends StatelessWidget {
                     child: Image.asset(
                       procedimento.imagem,
                       fit: BoxFit.cover,
-                      alignment:
-                      (procedimento.imagem == 'assets/micro_micro.png' ||
-                          procedimento.imagem == 'assets/micro_sobrancelhas.png')
-                          ? const Alignment(0, -0.45)
-                          : Alignment.center,
                       errorBuilder: (_, _, _) => Container(
                         color: const Color(0xFFF2E3DA),
                         child: Icon(procedimento.icone, size: 58, color: bordo),
@@ -1165,38 +1291,52 @@ class ProceduresPage extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(15, 13, 15, 15),
-                    child: Row(
+                    padding: const EdgeInsets.fromLTRB(15, 13, 15, 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                procedimento.titulo,
-                                style: const TextStyle(
-                                  color: bordo,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 5),
-                              Text(
-                                procedimento.resumo,
-                                style: const TextStyle(height: 1.35),
-                              ),
-                            ],
+                        Text(
+                          procedimento.titulo,
+                          style: const TextStyle(
+                            color: bordo,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        const Icon(Icons.chevron_right, color: bordo),
+                        const SizedBox(height: 5),
+                        Text(procedimento.resumo,
+                            style: const TextStyle(height: 1.35)),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Escolha o acabamento:',
+                          style: TextStyle(
+                            color: bordo,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ],
                     ),
                   ),
+                  for (final variacao in procedimento.variacoes)
+                    ListTile(
+                      contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+                      leading: Icon(variacao.icone, color: bordo),
+                      title: Text(
+                        variacao.titulo,
+                        style: const TextStyle(
+                          color: bordo,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      subtitle: Text(variacao.resumo),
+                      trailing: const Icon(Icons.chevron_right, color: bordo),
+                      onTap: () => onOpenDetail(variacao),
+                    ),
+                  const SizedBox(height: 6),
                 ],
               ),
             ),
-          ),
         ],
         const SizedBox(height: 4),
         const Text(
@@ -1224,6 +1364,7 @@ class ProcedureInfo {
   final List<String> cuidadosDepois;
   final String cicatrizacao;
   final String alertas;
+  final List<ProcedureInfo> variacoes;
 
   const ProcedureInfo({
     required this.titulo,
@@ -1236,6 +1377,7 @@ class ProcedureInfo {
     required this.cuidadosDepois,
     required this.cicatrizacao,
     required this.alertas,
+    this.variacoes = const [],
   });
 }
 
@@ -1357,26 +1499,34 @@ class ProcedureDetailPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(17),
-            child: Image.asset(
-              procedimento.imagem,
-              height: 225,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              alignment:
-              (procedimento.imagem == 'assets/micro_micro.png' ||
-                  procedimento.imagem == 'assets/micro_sobrancelhas.png')
-                  ? const Alignment(0, -0.45)
-                  : Alignment.center,
-              errorBuilder: (_, _, _) => Container(
-                height: 225,
-                color: const Color(0xFFF2E3DA),
-                child: Icon(procedimento.icone, size: 70, color: bordo),
+          if (procedimento.imagem.isNotEmpty) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(17),
+              child: ClipRect(
+                child: Transform.scale(
+                  scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.35 : 1.0,
+                  alignment: Alignment.topCenter,
+                  child: Image.asset(
+                    procedimento.imagem,
+                    height: 225,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    alignment:
+                    (procedimento.imagem == 'assets/micro_micro.png' ||
+                        procedimento.imagem == 'assets/micro_sobrancelhas.png')
+                        ? const Alignment(0, -0.45)
+                        : Alignment.center,
+                    errorBuilder: (_, _, _) => Container(
+                      height: 225,
+                      color: const Color(0xFFF2E3DA),
+                      child: Icon(procedimento.icone, size: 70, color: bordo),
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+          ],
           Text(
             procedimento.titulo,
             style: const TextStyle(
