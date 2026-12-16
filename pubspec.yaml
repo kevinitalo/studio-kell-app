@@ -17,6 +17,7 @@ dependencies:
   firebase_auth: ^7.1.0
   cloud_firestore: ^7.2.0
   firebase_messaging: ^17.1.0
+  http: ^1.7.0
 
 dev_dependencies:
   flutter_test:
@@ -35,8 +36,10 @@ flutter:
     - assets/logo_login.png
     - assets/banner_inicio.png
     - assets/micro_labial.png
-    - assets/micro_sobrancelhas.png
-    - assets/micro_micro.png
+    - assets/micro_nano.png
+    - assets/design_personalizado.jpeg
+    - assets/design_personalizado_henna.jpeg
+    - assets/brow_lamination.jpeg
 
 flutter_launcher_icons:
   android: true

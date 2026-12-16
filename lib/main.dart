@@ -772,7 +772,17 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int tab = 0;
+  // Preserva a última aba mesmo se o AuthGate reconstruir a HomePage no Web.
+  static int _ultimaAbaSelecionada = 0;
+  int tab = _ultimaAbaSelecionada;
+
+  void _selecionarAba(int indice) {
+    setState(() {
+      tab = indice;
+      _ultimaAbaSelecionada = indice;
+    });
+  }
+  ProcedureInfo? _procedimentoSelecionado;
   StreamSubscription<String>? _assinaturaToken;
 
   @override
@@ -835,6 +845,25 @@ class _HomePageState extends State<HomePage> {
     }, SetOptions(merge: true));
   }
 
+  // Exibe os detalhes dentro da própria HomePage. Assim, o retorno do
+  // navegador (Edge/PWA) e o botão Voltar não descartam a aba selecionada.
+  void _abrirDetalheProcedimento(ProcedureInfo procedimento) {
+    setState(() {
+      tab = 1;
+      _ultimaAbaSelecionada = 1;
+      _procedimentoSelecionado = procedimento;
+    });
+  }
+
+  void _fecharDetalheProcedimento() {
+    if (!mounted || _procedimentoSelecionado == null) return;
+    setState(() {
+      _procedimentoSelecionado = null;
+      tab = 1;
+      _ultimaAbaSelecionada = 1;
+    });
+  }
+
   @override
   void dispose() {
     _assinaturaToken?.cancel();
@@ -844,79 +873,92 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      ProfilePage(onAgendar: () => setState(() => tab = 2)),
-      const ProceduresPage(),
-      BookPage(onBooked: () => setState(() => tab = 3)),
+      ProfilePage(onAgendar: () => _selecionarAba(2)),
+      ProceduresPage(onOpenDetail: _abrirDetalheProcedimento),
+      BookPage(onBooked: () => _selecionarAba(3)),
       const MyBookingsPage(),
     ];
-    return Scaffold(
-      backgroundColor: const Color(0xFFFAF5F1),
-      appBar: AppBar(
+    return PopScope<void>(
+      canPop: _procedimentoSelecionado == null,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && _procedimentoSelecionado != null) {
+          _fecharDetalheProcedimento();
+        }
+      },
+      child: Scaffold(
         backgroundColor: const Color(0xFFFAF5F1),
-        foregroundColor: const Color(0xFF49000E),
-        title: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-          stream: FirebaseAuth.instance.currentUser == null
-              ? null
-              : FirebaseFirestore.instance
-              .collection('clientes')
-              .doc(FirebaseAuth.instance.currentUser!.uid)
-              .snapshots(),
-          builder: (context, snapshot) {
-            final nomeCompleto = snapshot.data?.data()?['nome'] as String? ?? '';
-            final primeiroNome = nomeCompleto.trim().isEmpty
-                ? ''
-                : nomeCompleto.trim().split(RegExp(r'\s+')).first;
-            final hora = DateTime.now().hour;
-            final saudacao = hora < 12
-                ? 'Bom dia'
-                : hora < 18
-                ? 'Boa tarde'
-                : 'Boa noite';
-            return Text(
-              primeiroNome.isEmpty ? saudacao : '$saudacao, $primeiroNome!',
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            );
-          },
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () async {
-              await FirebaseAuth.instance.signOut();
-              if (!context.mounted) return;
-              Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(builder: (_) => const LoginPage()),
-                    (route) => false,
+        appBar: _procedimentoSelecionado == null ? AppBar(
+          backgroundColor: const Color(0xFFFAF5F1),
+          foregroundColor: const Color(0xFF49000E),
+          title: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+            stream: FirebaseAuth.instance.currentUser == null
+                ? null
+                : FirebaseFirestore.instance
+                .collection('clientes')
+                .doc(FirebaseAuth.instance.currentUser!.uid)
+                .snapshots(),
+            builder: (context, snapshot) {
+              final nomeCompleto = snapshot.data?.data()?['nome'] as String? ?? '';
+              final primeiroNome = nomeCompleto.trim().isEmpty
+                  ? ''
+                  : nomeCompleto.trim().split(RegExp(r'\s+')).first;
+              final hora = DateTime.now().hour;
+              final saudacao = hora < 12
+                  ? 'Bom dia'
+                  : hora < 18
+                  ? 'Boa tarde'
+                  : 'Boa noite';
+              return Text(
+                primeiroNome.isEmpty ? saudacao : '$saudacao, $primeiroNome!',
+                style: const TextStyle(fontWeight: FontWeight.bold),
               );
             },
           ),
-        ],
-      ),
-      body: pages[tab],
-      bottomNavigationBar: NavigationBar(
-        backgroundColor: const Color(0xFFFAF5F1),
-        indicatorColor: const Color(0xFFD8B7A6),
-        selectedIndex: tab,
-        onDestinationSelected: (i) => setState(() => tab = i),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined, color: Color(0xFF49000E)),
-            label: 'Início',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.auto_awesome_outlined, color: Color(0xFF49000E)),
-            label: 'Procedimentos',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.event_available, color: Color(0xFF49000E)),
-            label: 'Agendar',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.list_alt, color: Color(0xFF49000E)),
-            label: 'Meus horários',
-          ),
-        ],
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.logout),
+              onPressed: () async {
+                await FirebaseAuth.instance.signOut();
+                if (!context.mounted) return;
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginPage()),
+                      (route) => false,
+                );
+              },
+            ),
+          ],
+        ) : null,
+        body: _procedimentoSelecionado == null
+            ? pages[tab]
+            : ProcedureDetailPage(
+          procedimento: _procedimentoSelecionado!,
+          onBack: _fecharDetalheProcedimento,
+        ),
+        bottomNavigationBar: _procedimentoSelecionado == null ? NavigationBar(
+          backgroundColor: const Color(0xFFFAF5F1),
+          indicatorColor: const Color(0xFFD8B7A6),
+          selectedIndex: tab,
+          onDestinationSelected: _selecionarAba,
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined, color: Color(0xFF49000E)),
+              label: 'Início',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.auto_awesome_outlined, color: Color(0xFF49000E)),
+              label: 'Procedimentos',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.event_available, color: Color(0xFF49000E)),
+              label: 'Agendar',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.list_alt, color: Color(0xFF49000E)),
+              label: 'Meus horários',
+            ),
+          ],
+        ) : null,
       ),
     );
   }
@@ -926,79 +968,66 @@ class _HomePageState extends State<HomePage> {
 
 // ---------- Guia de procedimentos para a cliente ----------
 class ProceduresPage extends StatelessWidget {
-  const ProceduresPage({super.key});
+  const ProceduresPage({super.key, required this.onOpenDetail});
+
+  final ValueChanged<ProcedureInfo> onOpenDetail;
 
   static const bordo = Color(0xFF49000E);
   static const fundo = Color(0xFFFAF5F1);
 
   static const List<ProcedureInfo> procedimentos = [
     ProcedureInfo(
-      titulo: 'Micropigmentação de sobrancelhas',
-      resumo: 'Realce e definição do desenho das sobrancelhas.',
-      imagem: 'assets/micro_micro.png',
-      icone: Icons.face_retouching_natural,
+      titulo: 'Design Personalizado',
+      resumo: 'Design de sobrancelhas pensado para valorizar seus traços e sua beleza natural.',
+      imagem: 'assets/design_personalizado.jpeg',
+      icone: Icons.auto_awesome_outlined,
       sobre:
-      'A micropigmentação de sobrancelhas é um procedimento estético '
-          'que deposita pigmento na camada superficial da pele para valorizar '
-          'o desenho e a aparência dos fios. A técnica e o resultado são '
-          'definidos após avaliação individual.',
+      'O design personalizado considera o formato do rosto, as características naturais das sobrancelhas e o resultado desejado. O desenho é planejado individualmente para valorizar a harmonia facial, respeitando o formato e a expressão de cada pessoa.',
       indicado:
-      'Pode ser considerada por pessoas que desejam preencher falhas, '
-          'dar mais definição ou equilibrar visualmente o desenho das sobrancelhas. '
-          'A indicação depende da avaliação da pele, do histórico e das expectativas.',
+      'Pode ser indicado para quem deseja organizar, definir ou harmonizar o formato das sobrancelhas sem recorrer à micropigmentação. O desenho é ajustado conforme a avaliação individual.',
       cuidadosAntes: [
-        'Informe à profissional sobre alergias, sensibilidades, condições de saúde e medicamentos em uso.',
-        'Evite realizar o procedimento sobre pele irritada, ferida ou queimada pelo sol.',
-        'Siga as orientações individuais recebidas antes da sessão.',
+        'Se possível, evite retirar os pelos da região antes da avaliação para permitir observar o formato natural.',
+        'Informe se possui alergias ou sensibilidade a cosméticos utilizados na região.',
+        'Avise a profissional sobre irritações, feridas ou alterações na pele das sobrancelhas.',
       ],
       cuidadosDepois: [
-        'Mantenha a região limpa e siga exatamente a higienização orientada pela profissional.',
-        'Não coce, esfregue ou retire pequenas crostas que possam se formar.',
-        'Evite maquiagem e produtos não autorizados na região durante a cicatrização.',
-        'Evite exposição solar intensa, piscina, sauna e atividades que causem suor excessivo enquanto a pele se recupera.',
+        'Evite esfregar a região logo após o procedimento.',
+        'Siga as orientações recebidas para higienizar e cuidar da pele.',
+        'Caso surja irritação persistente ou reação inesperada, procure orientação profissional.',
       ],
       cicatrizacao:
-      'A aparência pode mudar durante a cicatrização: a cor pode parecer mais intensa no início e depois suavizar. '
-          'O tempo de recuperação varia conforme a pele e os cuidados. A necessidade de retoque deve ser avaliada na revisão.',
+      'O design não é um procedimento de implantação de pigmento. A pele pode apresentar sensibilidade passageira, dependendo dos produtos e técnicas utilizados.',
       alertas:
-      'A profissional deve avaliar se o procedimento é adequado para você. '
-          'Em caso de dor crescente, vermelhidão intensa, calor local, secreção ou febre, procure orientação de saúde.',
+      'Informe previamente sobre alergias, sensibilidades ou condições de pele. Se houver irritação intensa ou persistente, procure orientação de saúde.',
     ),
     ProcedureInfo(
-      titulo: 'Micropigmentação labial',
-      resumo: 'Realce suave da tonalidade e do contorno dos lábios.',
-      imagem: 'assets/micro_labial.png',
-      icone: Icons.face_3_outlined,
+      titulo: 'Design Personalizado com Henna',
+      resumo: 'Design de sobrancelhas com aplicação de henna para realçar e preencher visualmente.',
+      imagem: 'assets/design_personalizado_henna.jpeg',
+      icone: Icons.brush_outlined,
       sobre:
-      'A micropigmentação labial é um procedimento estético que utiliza '
-          'pigmentos para valorizar a tonalidade e a aparência dos lábios. '
-          'A escolha da cor e da técnica deve considerar o tom natural, a pele e o resultado desejado.',
+      'O design personalizado com henna combina o mapeamento das sobrancelhas com a aplicação de henna para criar um efeito de preenchimento e realce temporário. A tonalidade e o desenho são escolhidos considerando os traços e a preferência de cada pessoa.',
       indicado:
-      'Pode ser considerada por quem deseja realçar a cor dos lábios ou '
-          'uniformizar visualmente a tonalidade. A avaliação individual é indispensável.',
+      'Pode ser uma opção para quem deseja visualizar as sobrancelhas mais definidas e preenchidas por um período temporário. A intensidade e a duração do efeito variam conforme a pele, os cuidados e o produto utilizado.',
       cuidadosAntes: [
-        'Informe se já teve herpes labial, alergias, irritações ou qualquer reação anterior na região.',
-        'Informe à profissional sobre medicamentos em uso e condições de saúde.',
-        'Não realize a sessão se houver feridas, bolhas ou irritação ativa nos lábios.',
-        'Siga as orientações específicas fornecidas antes do atendimento.',
+        'Informe se já teve alergia ou reação a henna, tinturas ou cosméticos.',
+        'Avise a profissional sobre sensibilidades, irritações ou lesões na região.',
+        'Siga as orientações recebidas antes da aplicação e não utilize produtos na região sem recomendação.',
       ],
       cuidadosDepois: [
-        'Higienize e hidrate os lábios somente conforme a orientação profissional.',
-        'Não puxe pelinhas nem remova crostas.',
-        'Evite batons e produtos não autorizados durante a recuperação.',
-        'Evite sol intenso, piscina, sauna e atrito na região enquanto cicatriza.',
+        'Evite esfregar ou lavar excessivamente a região logo após a aplicação, conforme orientação profissional.',
+        'Evite produtos oleosos ou esfoliantes diretamente nas sobrancelhas para não acelerar a remoção do efeito.',
+        'Não reaplique o produto se houver coceira, vermelhidão ou irritação.',
       ],
       cicatrizacao:
-      'É possível ocorrer sensibilidade, inchaço leve e mudança temporária na intensidade da cor. '
-          'A tonalidade final aparece gradualmente, conforme a pele se recupera.',
+      'A henna colore temporariamente os pelos e pode deixar uma marca superficial na pele. A intensidade diminui gradualmente com a renovação natural da pele e a higienização.',
       alertas:
-      'Se você tem histórico de herpes labial, converse com a profissional antes de agendar para receber orientação adequada. '
-          'Bolhas, dor importante, secreção ou piora dos sintomas precisam de avaliação de saúde.',
+      'A henna pode causar reações alérgicas. Informe qualquer histórico de alergia e interrompa o uso se houver coceira, ardência, inchaço ou vermelhidão. Reações importantes precisam de avaliação de saúde.',
     ),
     ProcedureInfo(
-      titulo: 'Nanoblading',
+      titulo: 'Micropigmentação Nanoblading',
       resumo: 'Técnica de desenho de fios para efeito delicado nas sobrancelhas.',
-      imagem: 'assets/micro_sobrancelhas.png',
+      imagem: 'assets/micro_micro.png',
       icone: Icons.draw_outlined,
       sobre:
       'Nanoblading é uma técnica de micropigmentação de sobrancelhas que '
@@ -1026,6 +1055,37 @@ class ProceduresPage extends StatelessWidget {
       'A avaliação profissional é importante para decidir se a técnica é apropriada. '
           'Sinais como dor crescente, vermelhidão intensa, secreção ou febre exigem orientação de saúde.',
     ),
+    ProcedureInfo(
+      titulo: 'Efeito batom',
+      resumo: 'Realce da tonalidade e do contorno dos lábios.',
+      imagem: 'assets/micro_labial.png',
+      icone: Icons.face_3_outlined,
+      sobre:
+      'A micropigmentação labial é um procedimento estético que utiliza '
+          'pigmentos para valorizar a tonalidade e a aparência dos lábios. '
+          'A escolha da cor e da técnica deve considerar o tom natural, a pele e o resultado desejado.',
+      indicado:
+      'Para quem deseja dar mais cor, definição e aparência de lábios maquiados como se estivesse usando batom'
+          'uniformizar visualmente a tonalidade. A avaliação individual é indispensável.',
+      cuidadosAntes: [
+        'Informe se já teve herpes labial, alergias, irritações ou qualquer reação anterior na região.',
+        'Informe à profissional sobre medicamentos em uso e condições de saúde.',
+        'Não realize a sessão se houver feridas, bolhas ou irritação ativa nos lábios.',
+        'Siga as orientações específicas fornecidas antes do atendimento.',
+      ],
+      cuidadosDepois: [
+        'Higienize e hidrate os lábios somente conforme a orientação profissional.',
+        'Não puxe pelinhas nem remova crostas.',
+        'Evite batons e produtos não autorizados durante a recuperação.',
+        'Evite sol intenso, piscina, sauna e atrito na região enquanto cicatriza.',
+      ],
+      cicatrizacao:
+      'É possível ocorrer sensibilidade, inchaço leve e mudança temporária na intensidade da cor. '
+          'A tonalidade final aparece gradualmente, conforme a pele se recupera.',
+      alertas:
+      'Se você tem histórico de herpes labial, converse com a profissional antes de agendar para receber orientação adequada. '
+          'Bolhas, dor importante, secreção ou piora dos sintomas precisam de avaliação de saúde.',
+    ),
   ];
 
   @override
@@ -1048,7 +1108,31 @@ class ProceduresPage extends StatelessWidget {
           style: TextStyle(height: 1.4),
         ),
         const SizedBox(height: 18),
-        for (final procedimento in procedimentos)
+        for (final procedimento in procedimentos) ...[
+          if (procedimento.titulo == 'Design Personalizado')
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: Text(
+                'Sobrancelhas',
+                style: TextStyle(
+                  color: bordo,
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          if (procedimento.titulo == 'Micropigmentação labial')
+            const Padding(
+              padding: EdgeInsets.only(top: 10, bottom: 12),
+              child: Text(
+                'Lábios',
+                style: TextStyle(
+                  color: bordo,
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
           Card(
             color: Colors.white,
             elevation: 0,
@@ -1059,12 +1143,7 @@ class ProceduresPage extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => ProcedureDetailPage(procedimento: procedimento),
-                ),
-              ),
+              onTap: () => onOpenDetail(procedimento),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1077,7 +1156,7 @@ class ProceduresPage extends StatelessWidget {
                       alignment:
                       (procedimento.imagem == 'assets/micro_micro.png' ||
                           procedimento.imagem == 'assets/micro_sobrancelhas.png')
-                          ? const Alignment(0, -0.55)
+                          ? const Alignment(0, -0.45)
                           : Alignment.center,
                       errorBuilder: (_, _, _) => Container(
                         color: const Color(0xFFF2E3DA),
@@ -1118,6 +1197,7 @@ class ProceduresPage extends StatelessWidget {
               ),
             ),
           ),
+        ],
         const SizedBox(height: 4),
         const Text(
           'As informações são gerais e não substituem a avaliação individual '
@@ -1160,9 +1240,14 @@ class ProcedureInfo {
 }
 
 class ProcedureDetailPage extends StatelessWidget {
-  const ProcedureDetailPage({super.key, required this.procedimento});
+  const ProcedureDetailPage({
+    super.key,
+    required this.procedimento,
+    required this.onBack,
+  });
 
   final ProcedureInfo procedimento;
+  final VoidCallback onBack;
   static const bordo = Color(0xFF49000E);
 
   Widget _secao(String titulo, String texto, IconData icone) {
@@ -1262,6 +1347,11 @@ class ProcedureDetailPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: const Color(0xFFFAF5F1),
         foregroundColor: bordo,
+        leading: IconButton(
+          tooltip: 'Voltar',
+          icon: const Icon(Icons.arrow_back),
+          onPressed: onBack,
+        ),
         title: const Text('Detalhes do procedimento'),
       ),
       body: ListView(
@@ -1277,7 +1367,7 @@ class ProcedureDetailPage extends StatelessWidget {
               alignment:
               (procedimento.imagem == 'assets/micro_micro.png' ||
                   procedimento.imagem == 'assets/micro_sobrancelhas.png')
-                  ? const Alignment(0, 0.35)
+                  ? const Alignment(0, -0.45)
                   : Alignment.center,
               errorBuilder: (_, _, _) => Container(
                 height: 225,

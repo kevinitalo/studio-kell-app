@@ -1,1 +1,39 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"kn-kell-napoleao","appId":"1:584359434628:android:7067001d06376d7574e5d1","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"kn-kell-napoleao","configurations":{"android":"1:584359434628:android:7067001d06376d7574e5d1","ios":"1:584359434628:ios:1d3b229665f82da274e5d1","macos":"1:584359434628:ios:1d3b229665f82da274e5d1","web":"1:584359434628:web:43aceb7b26b885d474e5d1","windows":"1:584359434628:web:2075be166adfd77c74e5d1"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "kn-kell-napoleao",
+          "appId": "1:584359434628:android:7067001d06376d7574e5d1",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "kn-kell-napoleao",
+          "configurations": {
+            "android": "1:584359434628:android:7067001d06376d7574e5d1",
+            "ios": "1:584359434628:ios:1d3b229665f82da274e5d1",
+            "macos": "1:584359434628:ios:1d3b229665f82da274e5d1",
+            "web": "1:584359434628:web:43aceb7b26b885d474e5d1",
+            "windows": "1:584359434628:web:2075be166adfd77c74e5d1"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

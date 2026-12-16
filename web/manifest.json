@@ -1,11 +1,13 @@
+
 {
-    "name": "studio_micro",
-    "short_name": "studio_micro",
+    "name": "Studio Kell Napoleão",
+    "short_name": "Studio Kell",
     "start_url": ".",
+    "scope": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FAF5F1",
+    "theme_color": "#49000E",
+    "description": "Agendamentos e procedimentos - Studio Kell Napoleão",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
