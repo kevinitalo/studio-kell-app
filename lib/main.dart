@@ -4202,7 +4202,7 @@ class ProfilePage extends StatelessWidget {
               );
             },
           ),
-        )
+        ),
         const SizedBox(height: 24),
 
 // Serviços cadastrados e ativos no painel administrativo.
