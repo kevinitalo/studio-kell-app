@@ -1118,6 +1118,69 @@ class ProceduresPage extends StatelessWidget {
           'Sinais como dor crescente, vermelhidão intensa, secreção ou febre exigem orientação de saúde.',
     ),
     ProcedureInfo(
+      titulo: 'Micropigmentação Shadow',
+      resumo: 'Efeito sombreado para sobrancelhas mais preenchidas e definidas.',
+      imagem: 'assets/micro_shadow.jpeg',
+      icone: Icons.brush,
+      sobre:
+          'A micropigmentação Shadow cria um efeito de sombra suave nas sobrancelhas, '
+          'proporcionando preenchimento, definição e destaque. A intensidade e o desenho '
+          'são personalizados conforme as características da pele e o resultado desejado.',
+      indicado:
+          'Pode ser indicada para quem deseja sobrancelhas com aparência mais preenchida '
+          'e definida, com efeito semelhante ao de uma maquiagem suave. A indicação depende '
+          'da avaliação individual da profissional.',
+      cuidadosAntes: [
+        'Converse sobre o formato, a intensidade e o resultado esperado.',
+        'Informe alergias, sensibilidades, condições de saúde e medicamentos em uso.',
+        'Evite realizar o procedimento se a pele estiver irritada, lesionada ou inflamada.',
+        'Siga as recomendações individuais da profissional antes da sessão.',
+      ],
+      cuidadosDepois: [
+        'Siga a rotina de higienização e os cuidados indicados pela profissional.',
+        'Não esfregue, coce ou retire possíveis crostas da região.',
+        'Evite maquiagem e produtos não autorizados durante a recuperação.',
+        'Evite exposição solar intensa, piscina, sauna e suor excessivo até receber liberação.',
+      ],
+      cicatrizacao:
+          'A cor e a intensidade do sombreado podem mudar durante a cicatrização. '
+          'O resultado final aparece gradualmente e varia conforme a pele e os cuidados realizados.',
+      alertas:
+          'A avaliação profissional é importante para verificar se a técnica é adequada. '
+          'Dor crescente, vermelhidão intensa, secreção ou febre exigem orientação de saúde.',
+    ),
+    ProcedureInfo(
+      titulo: 'Micropigmentação Shadow Line',
+      resumo: 'Combinação de fios e sombreado para sobrancelhas definidas e naturais.',
+      imagem: 'assets/micro_shadow_line.jpeg',
+      icone: Icons.brush,
+      sobre:
+          'A Shadow Line combina o desenho de fios com um efeito sombreado, unindo '
+          'naturalidade e preenchimento. A combinação busca criar dimensão e definição '
+          'nas sobrancelhas, respeitando o formato do rosto e as características individuais.',
+      indicado:
+          'Pode ser considerada por quem deseja unir a aparência de fios desenhados '
+          'a um preenchimento suave. A escolha da técnica e do resultado depende de avaliação individual.',
+      cuidadosAntes: [
+        'Converse sobre o desenho dos fios, o efeito sombreado e o resultado esperado.',
+        'Informe alergias, sensibilidades, condições de saúde e medicamentos em uso.',
+        'Evite realizar o procedimento se a pele estiver irritada, lesionada ou inflamada.',
+        'Siga as recomendações individuais da profissional antes da sessão.',
+      ],
+      cuidadosDepois: [
+        'Siga a rotina de higienização e os cuidados indicados pela profissional.',
+        'Não esfregue, coce ou retire possíveis crostas da região.',
+        'Evite maquiagem e produtos não autorizados durante a recuperação.',
+        'Evite exposição solar intensa, piscina, sauna e suor excessivo até receber liberação.',
+      ],
+      cicatrizacao:
+          'O desenho dos fios e a intensidade do sombreado podem mudar durante a cicatrização. '
+          'O resultado final aparece gradualmente e varia conforme a pele e os cuidados realizados.',
+      alertas:
+          'A avaliação profissional é importante para verificar se a técnica é adequada. '
+          'Dor crescente, vermelhidão intensa, secreção ou febre exigem orientação de saúde.',
+    ),
+    ProcedureInfo(
       titulo: 'Efeito batom',
       resumo: 'Realce da tonalidade e do contorno dos lábios.',
       imagem: 'assets/micro_labial.png',
