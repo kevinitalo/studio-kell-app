@@ -572,6 +572,47 @@ class _LoginPageState extends State<LoginPage> {
   }
 
 
+  Future<void> recuperarSenha() async {
+    final emailDigitado = email.text.trim();
+
+    if (!_emailValido(emailDigitado)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Digite um e-mail válido para recuperar sua senha.'),
+        ),
+      );
+      return;
+    }
+
+    setState(() => carregando = true);
+
+    try {
+      await FirebaseAuth.instance.sendPasswordResetEmail(
+        email: emailDigitado,
+      );
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Se esse e-mail estiver cadastrado, você receberá um link para redefinir sua senha.',
+          ),
+        ),
+      );
+    } on FirebaseAuthException catch (_) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Não foi possível enviar o e-mail. Tente novamente.'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => carregando = false);
+    }
+  }
+
   void alternarModo() {
     setState(() {
       modoCadastro = !modoCadastro;
@@ -662,6 +703,16 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
             ),
+            if (!modoCadastro) ...[
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: carregando ? null : recuperarSenha,
+                  style: TextButton.styleFrom(foregroundColor: corBordo),
+                  child: const Text('Esqueci minha senha'),
+                ),
+              ),
+            ],
             if (modoCadastro) ...[
               const SizedBox(height: 12),
               TextField(
