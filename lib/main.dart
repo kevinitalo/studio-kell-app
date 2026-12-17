@@ -232,36 +232,6 @@ class _VerificationEmailPageState extends State<VerificationEmailPage> {
     );
   }
 
-  Widget _informacoesRetoque() {
-    final titulo = procedimento.titulo.toLowerCase();
-
-    if (titulo.contains('nanoblading') ||
-        titulo.contains('micropigmentação shadow')) {
-      return _secao(
-        'Informações sobre retoques',
-        'Até 60 dias: R\$ 150,00\\nAté 1 ano: R\$ 200,00',
-        Icons.autorenew,
-      );
-    }
-
-    if (titulo.contains('labial') || titulo.contains('efeito batom')) {
-      return _secao(
-        'Informações sobre retoques',
-        'Após a primeira sessão, as próximas sessões possuem valores especiais.\\n'
-            'De 30 a 40 dias: R\$ 100,00\\n'
-            'Até 60 dias: R\$ 150,00\\n'
-            'Até 1 ano: R\$ 170,00',
-        Icons.autorenew,
-      );
-    }
-
-    return _secao(
-      'Informações sobre retoques',
-      'Para valores de retoque, consulte a Kell.',
-      Icons.info_outline,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1691,6 +1661,36 @@ class ProcedureDetailPage extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _informacoesRetoque() {
+    final titulo = procedimento.titulo.toLowerCase();
+
+    if (titulo.contains('nanoblading') ||
+        titulo.contains('micropigmentação shadow')) {
+      return _secao(
+        'Informações sobre retoques',
+        'Até 60 dias: R\$ 150,00\nAté 1 ano: R\$ 200,00',
+        Icons.autorenew,
+      );
+    }
+
+    if (titulo.contains('labial') || titulo.contains('efeito batom')) {
+      return _secao(
+        'Informações sobre retoques',
+        'Após a primeira sessão, as próximas sessões possuem valores especiais.\n'
+            'De 30 a 40 dias: R\$ 100,00\n'
+            'Até 60 dias: R\$ 150,00\n'
+            'Até 1 ano: R\$ 170,00',
+        Icons.autorenew,
+      );
+    }
+
+    return _secao(
+      'Informações sobre retoques',
+      'Para valores de retoque, consulte a Kell.',
+      Icons.info_outline,
     );
   }
 
