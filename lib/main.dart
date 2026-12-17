@@ -4133,7 +4133,6 @@ class ProfilePage extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       const Text(
-                        'Especialista em micropigmentação de sobrancelhas e lábios. Sempre prezando pela naturalidade, segurança e respeito às características de cada cliente.',
                         'Atuo na área da beleza desde 2020, como especialista em micropigmentação de sobrancelhas e lábios. Ao longo da minha trajetória, realizei mais de +1000 procedimentos e formei mais de 100 alunas, sempre prezando pela naturalidade, pela segurança e pelo respeito às características de cada cliente.',
                         style: TextStyle(
                           color: bordo,
@@ -4172,7 +4171,6 @@ class ProfilePage extends StatelessWidget {
               );
 
               final Widget imagem = Image.asset(
-                'assets/banner_inicio.png',
                 'assets/banner_inicio.jpg',
                 width: isMobile ? double.infinity : null,
                 fit: BoxFit.contain,
@@ -4188,8 +4186,6 @@ class ProfilePage extends StatelessWidget {
                     children: [
                       apresentacao,
                       imagem,
-                      imagem,
-                      apresentacao,
                     ],
                   ),
                 );
