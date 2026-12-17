@@ -1221,11 +1221,12 @@ class ProceduresPage extends StatelessWidget {
                               : Alignment.topCenter,                          child: Image.asset(
                             procedimento.imagem,
                             fit: BoxFit.cover,
-                            alignment:
-                            (procedimento.imagem == 'assets/micro_micro.png' ||
-                                procedimento.imagem == 'assets/micro_sobrancelhas.png')
-                                ? const Alignment(0, -0.45)
-                                : Alignment.center,
+                            alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
+                                ? const Alignment(0, 0.8)
+                                : (procedimento.imagem == 'assets/micro_micro.png' ||
+                                    procedimento.imagem == 'assets/micro_sobrancelhas.png')
+                                    ? const Alignment(0, -0.45)
+                                    : Alignment.center,
                             errorBuilder: (_, _, _) => Container(
                               color: const Color(0xFFF2E3DA),
                               child: Icon(procedimento.icone, size: 58, color: bordo),
@@ -1511,11 +1512,12 @@ class ProcedureDetailPage extends StatelessWidget {
                     height: 225,
                     width: double.infinity,
                     fit: BoxFit.cover,
-                    alignment:
-                    (procedimento.imagem == 'assets/micro_micro.png' ||
-                        procedimento.imagem == 'assets/micro_sobrancelhas.png')
-                        ? const Alignment(0, -0.45)
-                        : Alignment.center,
+                    alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
+                                ? const Alignment(0, 0.8)
+                                : (procedimento.imagem == 'assets/micro_micro.png' ||
+                                    procedimento.imagem == 'assets/micro_sobrancelhas.png')
+                                    ? const Alignment(0, -0.45)
+                                    : Alignment.center,
                     errorBuilder: (_, _, _) => Container(
                       height: 225,
                       color: const Color(0xFFF2E3DA),
