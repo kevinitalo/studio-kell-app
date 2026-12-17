@@ -232,6 +232,36 @@ class _VerificationEmailPageState extends State<VerificationEmailPage> {
     );
   }
 
+  Widget _informacoesRetoque() {
+    final titulo = procedimento.titulo.toLowerCase();
+
+    if (titulo.contains('nanoblading') ||
+        titulo.contains('micropigmentação shadow')) {
+      return _secao(
+        'Informações sobre retoques',
+        'Até 60 dias: R\$ 150,00\\nAté 1 ano: R\$ 200,00',
+        Icons.autorenew,
+      );
+    }
+
+    if (titulo.contains('labial') || titulo.contains('efeito batom')) {
+      return _secao(
+        'Informações sobre retoques',
+        'Após a primeira sessão, as próximas sessões possuem valores especiais.\\n'
+            'De 30 a 40 dias: R\$ 100,00\\n'
+            'Até 60 dias: R\$ 150,00\\n'
+            'Até 1 ano: R\$ 170,00',
+        Icons.autorenew,
+      );
+    }
+
+    return _secao(
+      'Informações sobre retoques',
+      'Para valores de retoque, consulte a Kell.',
+      Icons.info_outline,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1721,6 +1751,7 @@ class ProcedureDetailPage extends StatelessWidget {
           if (procedimento.imagemAntesDepois != null) ...[
             _imagemAntesDepois(procedimento.imagemAntesDepois!),
           ],
+          _informacoesRetoque(),
           _secao('O que é', procedimento.sobre, Icons.info_outline),
           _secao('Para quem pode ser indicado', procedimento.indicado, Icons.favorite_border),
           _lista('Cuidados antes da sessão', procedimento.cuidadosAntes, Icons.checklist),
@@ -4481,7 +4512,34 @@ class _BookPageState extends State<BookPage> {
                               ),
                           ],
                         ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF2E3DA),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0xFFE4D1C7)),
+                      ),
+                      child: const Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.access_time, color: Color(0xFF49000E), size: 21),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Atenção ao horário. Pedimos pontualidade. '
+                              'A tolerância máxima para atrasos é de 20 minutos.',
+                              style: TextStyle(
+                                color: Color(0xFF49000E),
+                                height: 1.4,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
                     FilledButton(
                       onPressed: slot == null || diaBloqueado ? null : () => next(selecionado),
                       child: const Text('Continuar para pagamento'),
