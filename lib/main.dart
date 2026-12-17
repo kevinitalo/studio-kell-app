@@ -1215,16 +1215,17 @@ class ProceduresPage extends StatelessWidget {
                       width: double.infinity,
                       child: ClipRect(
                         child: Transform.scale(
-                          scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.7 : 1.0,
-                          alignment: Alignment.topCenter,                          child: Image.asset(
+                          scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.35 : 1.0,
+                          alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
+                              ? const Alignment(0, 0.5)
+                              : Alignment.topCenter,                          child: Image.asset(
                             procedimento.imagem,
                             fit: BoxFit.cover,
-                            alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
-                                ? const Alignment(0, -0.7)
-                                : (procedimento.imagem == 'assets/micro_micro.png' ||
-                                    procedimento.imagem == 'assets/micro_sobrancelhas.png')
-                                    ? const Alignment(0, -0.45)
-                                    : Alignment.center,
+                            alignment:
+                            (procedimento.imagem == 'assets/micro_micro.png' ||
+                                procedimento.imagem == 'assets/micro_sobrancelhas.png')
+                                ? const Alignment(0, -0.45)
+                                : Alignment.center,
                             errorBuilder: (_, _, _) => Container(
                               color: const Color(0xFFF2E3DA),
                               child: Icon(procedimento.icone, size: 58, color: bordo),
@@ -1503,19 +1504,18 @@ class ProcedureDetailPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(17),
               child: ClipRect(
                 child: Transform.scale(
-                  scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.7 : 1.0,
+                  scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.35 : 1.0,
                   alignment: Alignment.topCenter,
                   child: Image.asset(
                     procedimento.imagem,
                     height: 225,
                     width: double.infinity,
                     fit: BoxFit.cover,
-                    alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
-                                ? const Alignment(0, -0.7)
-                                : (procedimento.imagem == 'assets/micro_micro.png' ||
-                                    procedimento.imagem == 'assets/micro_sobrancelhas.png')
-                                    ? const Alignment(0, -0.45)
-                                    : Alignment.center,
+                    alignment:
+                    (procedimento.imagem == 'assets/micro_micro.png' ||
+                        procedimento.imagem == 'assets/micro_sobrancelhas.png')
+                        ? const Alignment(0, -0.45)
+                        : Alignment.center,
                     errorBuilder: (_, _, _) => Container(
                       height: 225,
                       color: const Color(0xFFF2E3DA),
