@@ -1215,14 +1215,12 @@ class ProceduresPage extends StatelessWidget {
                       width: double.infinity,
                       child: ClipRect(
                         child: Transform.scale(
-                          scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.35 : 1.0,
-                          alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
-                              ? const Alignment(0, 0.5)
-                              : Alignment.topCenter,                          child: Image.asset(
+                          scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.7 : 1.0,
+                          alignment: Alignment.topCenter,                          child: Image.asset(
                             procedimento.imagem,
                             fit: BoxFit.cover,
                             alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
-                                ? const Alignment(0, 0.8)
+                                ? const Alignment(0, -0.7)
                                 : (procedimento.imagem == 'assets/micro_micro.png' ||
                                     procedimento.imagem == 'assets/micro_sobrancelhas.png')
                                     ? const Alignment(0, -0.45)
@@ -1505,7 +1503,7 @@ class ProcedureDetailPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(17),
               child: ClipRect(
                 child: Transform.scale(
-                  scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.35 : 1.0,
+                  scale: procedimento.imagem == 'assets/brow_lamination.jpeg' ? 1.7 : 1.0,
                   alignment: Alignment.topCenter,
                   child: Image.asset(
                     procedimento.imagem,
@@ -1513,7 +1511,7 @@ class ProcedureDetailPage extends StatelessWidget {
                     width: double.infinity,
                     fit: BoxFit.cover,
                     alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
-                                ? const Alignment(0, 0.8)
+                                ? const Alignment(0, -0.7)
                                 : (procedimento.imagem == 'assets/micro_micro.png' ||
                                     procedimento.imagem == 'assets/micro_sobrancelhas.png')
                                     ? const Alignment(0, -0.45)
