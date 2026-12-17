@@ -1089,7 +1089,7 @@ class ProceduresPage extends StatelessWidget {
     ProcedureInfo(
       titulo: 'Micropigmentação Nanoblading',
       resumo: 'Técnica de desenho de fios para efeito delicado nas sobrancelhas.',
-      imagem: 'assets/micro_micro.png',
+      imagem: 'assets/micro_nano.png',
       icone: Icons.draw_outlined,
       sobre:
       'Nanoblading é uma técnica de micropigmentação de sobrancelhas que '
@@ -1219,18 +1219,18 @@ class ProceduresPage extends StatelessWidget {
                           alignment: procedimento.imagem == 'assets/brow_lamination.jpeg'
                               ? const Alignment(0, 0.5)
                               : Alignment.topCenter,                          child: Image.asset(
-                            procedimento.imagem,
-                            fit: BoxFit.cover,
-                            alignment:
-                            (procedimento.imagem == 'assets/micro_micro.png' ||
-                                procedimento.imagem == 'assets/micro_sobrancelhas.png')
-                                ? const Alignment(0, -0.45)
-                                : Alignment.center,
-                            errorBuilder: (_, _, _) => Container(
-                              color: const Color(0xFFF2E3DA),
-                              child: Icon(procedimento.icone, size: 58, color: bordo),
-                            ),
+                          procedimento.imagem,
+                          fit: BoxFit.cover,
+                          alignment:
+                          (procedimento.imagem == 'assets/micro_nano.png' ||
+                              procedimento.imagem == 'assets/micro_sobrancelhas.png')
+                              ? const Alignment(0, -0.45)
+                              : Alignment.center,
+                          errorBuilder: (_, _, _) => Container(
+                            color: const Color(0xFFF2E3DA),
+                            child: Icon(procedimento.icone, size: 58, color: bordo),
                           ),
+                        ),
                         ),
                       ),
                     ),
@@ -1512,7 +1512,7 @@ class ProcedureDetailPage extends StatelessWidget {
                     width: double.infinity,
                     fit: BoxFit.cover,
                     alignment:
-                    (procedimento.imagem == 'assets/micro_micro.png' ||
+                    (procedimento.imagem == 'assets/micro_nano.png' ||
                         procedimento.imagem == 'assets/micro_sobrancelhas.png')
                         ? const Alignment(0, -0.45)
                         : Alignment.center,
