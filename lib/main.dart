@@ -4104,84 +4104,105 @@ class ProfilePage extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              return Stack(
-                children: [
-                  const Positioned.fill(child: ColoredBox(color: Color(0xFFFAF5F1))),
-                  Positioned.fill(
-                    child: Image.asset(
-                      'assets/banner_inicio.png',
-                      fit: BoxFit.contain,
-                      alignment: Alignment.centerRight,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: SizedBox(
-                      width: constraints.maxWidth * 0.54,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Kell Napoleão',
-                            style: TextStyle(
-                              color: bordo,
-                              fontSize: 21,
-                              fontWeight: FontWeight.bold,
-                              height: 1.1,
-                            ),
+              final bool isMobile = constraints.maxWidth < 600;
+
+              final Widget apresentacao = Padding(
+                padding: const EdgeInsets.all(14),
+                child: SizedBox(
+                  width: isMobile ? double.infinity : constraints.maxWidth * 0.54,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Kell Napoleão',
+                        style: TextStyle(
+                          color: bordo,
+                          fontSize: 21,
+                          fontWeight: FontWeight.bold,
+                          height: 1.1,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      const Text(
+                        'Micropigmentadora',
+                        style: TextStyle(
+                          color: bordo,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Especialista em micropigmentação de sobrancelhas e lábios. Sempre prezando pela naturalidade, segurança e respeito às características de cada cliente.',
+                        style: TextStyle(
+                          color: bordo,
+                          fontSize: 13,
+                          height: 1.35,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton(
+                        onPressed: onAgendar,
+                        style: FilledButton.styleFrom(
+                          backgroundColor: bordo,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 10,
                           ),
-                          const SizedBox(height: 5),
-                          const Text(
-                            'Micropigmentadora',
-                            style: TextStyle(
-                              color: bordo,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          const Text(
-                            'Especialista em micropigmentação de sobrancelhas e lábios. Sempre prezando pela naturalidade, segurança e respeito às características de cada cliente.',
-                            style: TextStyle(
-                              color: bordo,
-                              fontSize: 13,
-                              height: 1.35,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          FilledButton(
-                            onPressed: onAgendar,
-                            style: FilledButton.styleFrom(
-                              backgroundColor: bordo,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 10,
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.calendar_month_outlined, size: 17),
+                            SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                'Agendar horário',
+                                style: TextStyle(fontSize: 12),
                               ),
                             ),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.calendar_month_outlined, size: 17),
-                                SizedBox(width: 6),
-                                Flexible(
-                                  child: Text(
-                                    'Agendar horário',
-                                    style: TextStyle(fontSize: 12),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
+                    ],
                   ),
+                ),
+              );
+
+              final Widget imagem = Image.asset(
+                'assets/banner_inicio.png',
+                width: isMobile ? double.infinity : null,
+                fit: BoxFit.contain,
+                alignment: isMobile ? Alignment.center : Alignment.centerRight,
+              );
+
+              if (isMobile) {
+                return Container(
+                  color: fundo,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      apresentacao,
+                      imagem,
+                    ],
+                  ),
+                );
+              }
+
+              return Stack(
+                children: [
+                  const Positioned.fill(
+                    child: ColoredBox(color: Color(0xFFFAF5F1)),
+                  ),
+                  Positioned.fill(child: imagem),
+                  apresentacao,
                 ],
               );
             },
           ),
-        ),
+        )
         const SizedBox(height: 24),
 
 // Serviços cadastrados e ativos no painel administrativo.
