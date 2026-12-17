@@ -1676,13 +1676,22 @@ class ProcedureDetailPage extends StatelessWidget {
       );
     }
 
-    if (titulo.contains('labial') || titulo.contains('efeito batom')) {
+    if (titulo.contains('neutralização labial')) {
       return _secao(
         'Informações sobre retoques',
         'Após a primeira sessão, as próximas sessões possuem valores especiais.\n'
             'De 30 a 40 dias: R\$ 100,00\n'
             'Até 60 dias: R\$ 150,00\n'
             'Até 1 ano: R\$ 170,00',
+        Icons.autorenew,
+      );
+    }
+
+    if (titulo.contains('revitalização labial') ||
+        titulo.contains('efeito batom')) {
+      return _secao(
+        'Informações sobre retoques',
+        'Valor do retoque: R\$ 200,00',
         Icons.autorenew,
       );
     }
