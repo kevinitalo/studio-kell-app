@@ -40,6 +40,8 @@ flutter:
     - assets/design_personalizado.jpeg
     - assets/design_personalizado_henna.jpeg
     - assets/brow_lamination.jpeg
+    - assets/micro_shadow.jpeg
+    - assets/micro_shadow_line.jpeg
 
 flutter_launcher_icons:
   android: true
