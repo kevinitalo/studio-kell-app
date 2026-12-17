@@ -42,6 +42,13 @@ flutter:
     - assets/brow_lamination.jpeg
     - assets/micro_shadow.jpeg
     - assets/micro_shadow_line.jpeg
+    - assets/micro_revitalizacao.jpeg
+    - assets/micro_neutralizacao.jpeg
+    - assets/ad_design_personalizado.jpeg
+    - assets/ad_shadow.jpeg
+    - assets/ad_nanoblanding.jpeg
+    - assets/ad_efeitobatom.jpeg
+    - assets/ad_neutralizacao.jpeg
 
 flutter_launcher_icons:
   android: true

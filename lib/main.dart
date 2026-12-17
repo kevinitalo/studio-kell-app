@@ -980,6 +980,7 @@ class ProceduresPage extends StatelessWidget {
       titulo: 'Design Personalizado',
       resumo: 'Design de sobrancelhas pensado para valorizar seus traços e sua beleza natural.',
       imagem: 'assets/design_personalizado.jpeg',
+      imagemAntesDepois: 'assets/ad_design_personalizado.jpeg',
       icone: Icons.auto_awesome_outlined,
       sobre:
       'O design personalizado considera o formato do rosto, as características naturais das sobrancelhas e o resultado desejado. O desenho é planejado individualmente para valorizar a harmonia facial, respeitando o formato e a expressão de cada pessoa.',
@@ -1090,6 +1091,7 @@ class ProceduresPage extends StatelessWidget {
       titulo: 'Micropigmentação Nanoblading',
       resumo: 'Técnica de desenho de fios para efeito delicado nas sobrancelhas.',
       imagem: 'assets/micro_nano.png',
+      imagemAntesDepois: 'assets/ad_nanoblanding.jpeg',
       icone: Icons.draw_outlined,
       sobre:
       'Nanoblading é uma técnica de micropigmentação de sobrancelhas que '
@@ -1122,6 +1124,7 @@ class ProceduresPage extends StatelessWidget {
       titulo: 'Micropigmentação Shadow',
       resumo: 'Efeito sombreado para sobrancelhas mais preenchidas e definidas.',
       imagem: 'assets/micro_shadow.jpeg',
+      imagemAntesDepois: 'assets/ad_shadow.jpeg',
       icone: Icons.brush,
       sobre:
       'A micropigmentação Shadow cria um efeito de sombra suave nas sobrancelhas, '
@@ -1182,14 +1185,70 @@ class ProceduresPage extends StatelessWidget {
           'Dor crescente, vermelhidão intensa, secreção ou febre exigem orientação de saúde.',
     ),
     ProcedureInfo(
+      titulo: 'Revitalização Labial',
+      resumo: 'Realce da aparência natural dos lábios, com foco em viço e uniformidade.',
+      imagem: 'assets/micro_revitalizacao.jpeg',
+      icone: Icons.face_retouching_natural,
+      sobre:
+      'A revitalização labial é um procedimento estético voltado a melhorar a aparência dos lábios, valorizando seu aspecto natural. A técnica e os produtos utilizados devem ser definidos conforme avaliação individual. '
+      'O cliente poderá escolher a cor que desejar.',
+      indicado:
+      'Pode ser considerada por quem deseja melhorar a aparência dos lábios, buscando mais viço e uniformidade. A indicação depende da avaliação profissional.',
+      cuidadosAntes: [
+        'Informe alergias, sensibilidades, condições de saúde e medicamentos em uso.',
+        'Comunique se possui histórico de herpes labial ou reações anteriores na região.',
+        'Não realize o procedimento se houver feridas, bolhas ou irritação ativa.',
+        'Siga as orientações individuais da profissional antes da sessão.',
+      ],
+      cuidadosDepois: [
+        'Siga as orientações de higienização e hidratação fornecidas pela profissional.',
+        'Evite tocar, esfregar ou manipular excessivamente os lábios.',
+        'Utilize somente produtos autorizados durante a recuperação.',
+        'Evite exposição solar intensa e outros fatores irritantes conforme orientação.',
+      ],
+      cicatrizacao:
+      'A recuperação depende da técnica e dos produtos utilizados. Podem ocorrer alterações temporárias na aparência e sensibilidade dos lábios.',
+      alertas:
+      'A avaliação profissional é indispensável para verificar a adequação do procedimento. Dor intensa, inchaço importante, bolhas ou secreção precisam de avaliação de saúde.',
+    ),
+    ProcedureInfo(
+      titulo: 'Neutralização Labial',
+      resumo: 'Técnica de micropigmentação para equilibrar visualmente a tonalidade dos lábios.',
+      imagem: 'assets/micro_neutralizacao.jpeg',
+      imagemAntesDepois: 'assets/ad_neutralizacao.jpeg',
+      icone: Icons.palette_outlined,
+      sobre:
+      'A neutralização labial é uma técnica de micropigmentação que busca equilibrar visualmente tonalidades dos lábios por meio de pigmentos escolhidos conforme as características individuais. O planejamento considera a tonalidade natural e o resultado possível.',
+      indicado:
+      'Pode ser considerada por quem deseja suavizar diferenças de tonalidade ou equilibrar visualmente a cor dos lábios. A indicação e o planejamento dependem de avaliação individual.',
+      cuidadosAntes: [
+        'Informe se possui histórico de herpes labial, alergias ou reações anteriores.',
+        'Comunique condições de saúde e medicamentos em uso.',
+        'Não realize a sessão se houver feridas, bolhas ou irritação ativa nos lábios.',
+        'Converse sobre expectativas e resultados possíveis com a profissional.',
+      ],
+      cuidadosDepois: [
+        'Siga cuidadosamente as orientações de higienização e hidratação.',
+        'Não retire crostas nem manipule a região.',
+        'Evite batons e produtos não autorizados durante a recuperação.',
+        'Evite sol intenso, piscina, sauna e atrito conforme orientação profissional.',
+      ],
+      cicatrizacao:
+      'A tonalidade pode apresentar mudanças durante a cicatrização. O resultado final aparece gradualmente e pode exigir avaliação de retoque.',
+      alertas:
+      'A neutralização não garante uma tonalidade específica em todos os casos. Histórico de herpes, alterações na pele e outras condições devem ser avaliados antes do procedimento.',
+    ),
+    ProcedureInfo(
       titulo: 'Efeito batom',
       resumo: 'Realce da tonalidade e do contorno dos lábios.',
       imagem: 'assets/micro_labial.png',
+      imagemAntesDepois: 'assets/ad_efeitobatom.jpeg',
       icone: Icons.face_3_outlined,
       sobre:
       'A micropigmentação labial é um procedimento estético que utiliza '
           'pigmentos para valorizar a tonalidade e a aparência dos lábios. '
-          'A escolha da cor e da técnica deve considerar o tom natural, a pele e o resultado desejado.',
+          'A escolha da cor e da técnica deve considerar o tom natural, a pele e o resultado desejado. '
+          'O cliente poderá escolher a cor que desejar.',
       indicado:
       'Para quem deseja dar mais cor, definição e aparência de lábios maquiados como se estivesse usando batom'
           'uniformizar visualmente a tonalidade. A avaliação individual é indispensável.',
@@ -1247,7 +1306,7 @@ class ProceduresPage extends StatelessWidget {
                 ),
               ),
             ),
-          if (procedimento.titulo == 'Micropigmentação labial')
+          if (procedimento.titulo == 'Revitalização Labial')
             const Padding(
               padding: EdgeInsets.only(top: 10, bottom: 12),
               child: Text(
@@ -1421,6 +1480,7 @@ class ProcedureInfo {
   final String titulo;
   final String resumo;
   final String imagem;
+  final String? imagemAntesDepois;
   final IconData icone;
   final String sobre;
   final String indicado;
@@ -1434,6 +1494,7 @@ class ProcedureInfo {
     required this.titulo,
     required this.resumo,
     required this.imagem,
+    this.imagemAntesDepois,
     required this.icone,
     required this.sobre,
     required this.indicado,
@@ -1546,6 +1607,63 @@ class ProcedureDetailPage extends StatelessWidget {
     );
   }
 
+  Widget _imagemAntesDepois(String caminho) {
+    return Card(
+      color: Colors.white,
+      elevation: 0,
+      margin: const EdgeInsets.only(bottom: 11),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: const BorderSide(color: Color(0xFFEDE5E1)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.all(15),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                Icon(Icons.compare_outlined, color: bordo, size: 21),
+                SizedBox(width: 9),
+                Expanded(
+                  child: Text(
+                    'Antes e depois',
+                    style: TextStyle(
+                      color: bordo,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.asset(
+                caminho,
+                width: double.infinity,
+                height: 280,
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => Container(
+                  width: double.infinity,
+                  height: 180,
+                  alignment: Alignment.center,
+                  color: const Color(0xFFF2E3DA),
+                  child: const Text(
+                    'Não foi possível carregar a imagem.',
+                    style: TextStyle(color: bordo),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1600,6 +1718,9 @@ class ProcedureDetailPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
+          if (procedimento.imagemAntesDepois != null) ...[
+            _imagemAntesDepois(procedimento.imagemAntesDepois!),
+          ],
           _secao('O que é', procedimento.sobre, Icons.info_outline),
           _secao('Para quem pode ser indicado', procedimento.indicado, Icons.favorite_border),
           _lista('Cuidados antes da sessão', procedimento.cuidadosAntes, Icons.checklist),
@@ -4020,7 +4141,7 @@ class ProfilePage extends StatelessWidget {
                           ),
                           const SizedBox(height: 12),
                           const Text(
-                            'Realce a sua beleza com naturalidade, segurança e resultado duradouro.',
+                            'Especialista em micropigmentação de sobrancelhas e lábios. Sempre prezando pela naturalidade, segurança e respeito às características de cada cliente.',
                             style: TextStyle(
                               color: bordo,
                               fontSize: 13,
